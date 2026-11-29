@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link"
-import { ArrowLeft, ChevronRight, BarChart3, Globe, GitBranch, Shield, FileText, ChevronDown, Layers } from "lucide-react"
+import { ArrowLeft, ChevronRight, BarChart3, Globe, GitBranch, Shield, FileText, ChevronDown, Layers, RefreshCw } from "lucide-react"
 import { useState } from "react"
 import { RepoDetails } from "../components/RepoDetails"
 import { useRepo } from "../hooks/useRepo"
@@ -132,7 +132,8 @@ const Analyze = () => {
           </div>
 
      
-          <div className="flex border-b border-gray-200 gap-1 mb-4">
+          <div className="flex justify-between border-b border-gray-200 gap-1 mb-4">
+            <div>
             {[{ id: 1, label: "Live Link" }, { id: 2, label: "Repository URL" }].map((tab) => (
               <button
                 key={tab.id}
@@ -147,6 +148,11 @@ const Analyze = () => {
                 )}
               </button>
             ))}
+            </div>
+            <button onClick={handleAnalyze} className="cursor-pointer flex gap-2 items-center text-gray-500 hover:text-gray-600">
+              <RefreshCw />
+              Re-analyse
+            </button>
           </div>
 
         
